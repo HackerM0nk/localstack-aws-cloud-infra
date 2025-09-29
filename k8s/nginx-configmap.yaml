@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: demo
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>LocalStack EKS Demo</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 40px; background: #f0f8ff; }
+            .container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+            h1 { color: #2c3e50; text-align: center; }
+            .info { background: #e8f5e8; padding: 20px; border-radius: 5px; margin: 20px 0; }
+            .tech-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0; }
+            .tech-item { background: #f8f9fa; padding: 15px; border-radius: 5px; text-align: center; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🚀 LocalStack EKS Demo</h1>
+
+            <div class="info">
+                <h2>✅ Success!</h2>
+                <p>This nginx pod is running successfully in your LocalStack EKS cluster.</p>
+            </div>
+
+            <h2>🏗️ Infrastructure Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <h3>🐳 Docker</h3>
+                    <p>LocalStack Container</p>
+                </div>
+                <div class="tech-item">
+                    <h3>☁️ AWS VPC</h3>
+                    <p>10.0.0.0/16 Network</p>
+                </div>
+                <div class="tech-item">
+                    <h3>⚓ Kubernetes</h3>
+                    <p>EKS Cluster</p>
+                </div>
+                <div class="tech-item">
+                    <h3>🏗️ Terraform</h3>
+                    <p>Infrastructure as Code</p>
+                </div>
+            </div>
+
+            <div class="info">
+                <h3>📊 Pod Information</h3>
+                <ul>
+                    <li><strong>Image:</strong> nginx:1.25-alpine</li>
+                    <li><strong>Namespace:</strong> demo</li>
+                    <li><strong>Deployment:</strong> nginx-deployment</li>
+                    <li><strong>Service:</strong> nginx-service (LoadBalancer)</li>
+                </ul>
+            </div>
+        </div>
+    </body>
+    </html>
